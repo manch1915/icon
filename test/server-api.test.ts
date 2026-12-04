@@ -40,7 +40,9 @@ it.each([
   ['https://icons.example.com/', 'https://icons.example.com/ph.json?icons=house'],
   ['https://example.com/iconify', 'https://example.com/iconify/ph.json?icons=house'],
   ['https://example.com/iconify/', 'https://example.com/iconify/ph.json?icons=house'],
-])('falls back to the Iconify API at %s', async (endpoint, expected) => {
+  ['https://example.com/iconify ', 'https://example.com/iconify/ph.json?icons=house'],
+  ['https://example.com/iconify?token=x', 'https://example.com/iconify/ph.json?icons=house'],
+])('falls back to the Iconify API at %j', async (endpoint, expected) => {
   options.iconifyApiEndpoint = endpoint
   await request('/api/_nuxt_icon/ph.json?icons=house')
   expect(fetchMock).toHaveBeenCalledOnce()
