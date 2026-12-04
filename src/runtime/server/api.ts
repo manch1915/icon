@@ -48,7 +48,9 @@ export default defineCachedHandler(async (event: H3Event) => {
   }
 
   if (options.fallbackToApi === true || options.fallbackToApi === 'server-only') {
-    const apiUrl = new URL(`./${collectionName}.json?icons=${icons.join(',')}`, apiEndPoint)
+    // Keep a path in the endpoint (e.g. a self-hosted API at `https://example.com/iconify`), as the client does
+    const apiBase = apiEndPoint.endsWith('/') ? apiEndPoint : apiEndPoint + '/'
+    const apiUrl = new URL(`./${collectionName}.json?icons=${icons.join(',')}`, apiBase)
     consola.debug(`[Icon] fetching ${(icons).map(i => '`' + collectionName + ':' + i + '`').join(',')} from iconify api`)
     if (apiUrl.host !== new URL(apiEndPoint).host) {
       return createError({ status: 400, message: 'Invalid icon request' })
